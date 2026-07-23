@@ -1,307 +1,84 @@
 <!DOCTYPE html>
-<html ng-app="TechFestApp">
+<html lang="en" ng-app="techfestApp">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TechFest 2026 Portal</title>
+    <title>TechFest Registration Portal</title>
+    <link rel="stylesheet" href="./css/style.css">
+<script src="node_modules/angular/angular.min.js"></script>
 
-    <script src="node_modules/angular/angular.min.js"></script>
-    <script src="js/app.js"></script>
-
-    <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body ng-controller="DashboardController">
-
-    <div class="container">
-
-        <h1>TechFest Event Portal</h1>
-
-        <hr>
-
-        <!-- ================= TASK 1 ================= -->
-
-        <h2>Event Dashboard</h2>
-
-        <label>Event Name</label><br>
-        <input type="text" ng-model="eventName">
-
-        <br><br>
-
-        <label>Organizer Name</label><br>
-        <input type="text" ng-model="organizer">
-
-        <br><br>
-
-        <label>Organizer Text Color</label><br>
-        <input type="color" ng-model="organizerColor">
-
-        <br><br>
-
-        <label>Total Participants</label><br>
-        <input type="number" ng-model="participantCount">
-
-        <br><br>
-
-        <label>Registration Fee</label><br>
-        <input type="number" ng-model="registrationFee">
-
-        <br><br>
-
-        <label>Event Date</label><br>
-        <input type="date" ng-model="eventDate">
-
-        <br><br>
-
-        <div ng-init="eventCode='TF2026'">
-
-            <p><b>Event Code :</b> {{eventCode | uppercase}}</p>
-
-        </div>
-
-        <label>Event ID</label><br>
-        <input type="text" ng-model="eventID" ng-readonly="true">
-
-        <hr>
-
-        <h2>Dashboard Preview</h2>
-
-        <h3>{{eventName}}</h3>
-
-        <p ng-style="{'color':organizerColor}">
-            Organizer : {{organizer}}
-        </p>
-
-        <p ng-class="{'green':participantCount>=100,'red':participantCount<100}">
-            Total Participants : {{participantCount | number}}
-        </p>
-
-        <p>
-            Registration Fee :
-            {{registrationFee | currency:'₹'}}
-        </p>
-
-        <p>
-            Event Date :
-            {{eventDate | date:'mediumDate'}}
-        </p>
-
-        <hr>
-
-        <!-- ================= TASK 3 ================= -->
-
-        <h2>Select Event Category</h2>
-
-        <select ng-model="selectedCategory" ng-options="category for category in categories">
-        </select>
-
-        <p>
-            Selected Category :
-            {{selectedCategory}}
-        </p>
-
-        <hr>
-
-        <!-- ================= TASK 4 ================= -->
-
-        <h2>Category Instructions</h2>
-
-        <div ng-switch="selectedCategory">
-
-            <div ng-switch-when="AI">
-                <h3>Artificial Intelligence</h3>
-                <p>AI requires a Google Colab setup.</p>
-            </div>
-
-            <div ng-switch-when="Cyber Security">
-                <h3>Cyber Security</h3>
-                <p>Bring your own Kali Linux environment.</p>
-            </div>
-
-            <div ng-switch-when="Web Development">
-                <h3>Web Development</h3>
-                <p>Pre-install Node.js and VS Code.</p>
-            </div>
-
-            <div ng-switch-when="Cloud Computing">
-                <h3>Cloud Computing</h3>
-                <p>Cloud credits will be provided.</p>
-            </div>
-
-            <div ng-switch-when="Robotics">
-                <h3>Robotics</h3>
-                <p>Robotics kits will be available.</p>
-            </div>
-
-            <div ng-switch-when="IoT">
-                <h3>Internet of Things</h3>
-                <p>ESP32 board recommended.</p>
-            </div>
-
-            <div ng-switch-default>
-                <p>Standard track guidelines apply.</p>
-            </div>
-
-        </div>
-
-        <hr>
-
-        <!-- ================= TASK 6 ================= -->
-
-        <h2>Participant Registration</h2>
-
-        <form name="registrationForm" novalidate ng-submit="submitRegistration()">
-
-            <label>Participant Name</label><br>
-
-            <input type="text" name="participantName" ng-model="newParticipant.name" required ng-minlength="3"
-                ng-maxlength="20">
-
-            <p class="error" ng-show="registrationForm.participantName.$touched &&
-                         registrationForm.participantName.$error.required">
-
-                Name is required
-
-            </p>
-
-            <p class="error" ng-show="registrationForm.participantName.$touched &&
-                         registrationForm.participantName.$error.minlength">
-
-                Minimum 3 characters required
-
-            </p>
-
-            <p class="error" ng-show="registrationForm.participantName.$touched &&
-                         registrationForm.participantName.$error.maxlength">
-
-                Maximum 20 characters allowed
-
-            </p>
-
-            <br>
-
-            <label>Email</label><br>
-
-            <input type="email" name="participantEmail" ng-model="newParticipant.email" required>
-
-            <p class="error" ng-show="registrationForm.participantEmail.$touched &&
-                         registrationForm.participantEmail.$error.required">
-
-                Email is required
-
-            </p>
-
-            <p class="error" ng-show="registrationForm.participantEmail.$touched &&
-                         registrationForm.participantEmail.$error.email">
-
-                Invalid Email
-
-            </p>
-
-            <br>
-
-            <!-- BONUS -->
-
-            <label>Phone Number</label><br>
-
-            <input type="text" name="participantPhone" ng-model="newParticipant.phone" ng-pattern="/^[0-9]{10}$/"
-                required>
-
-            <p class="error" ng-show="registrationForm.participantPhone.$touched &&
-                         registrationForm.participantPhone.$error.required">
-
-                Phone Number Required
-
-            </p>
-
-            <p class="error" ng-show="registrationForm.participantPhone.$touched &&
-                         registrationForm.participantPhone.$error.pattern">
-
-                Enter exactly 10 digits
-
-            </p>
-
-            <br><br>
-
-            <button type="submit" ng-disabled="registrationForm.$invalid">
-
-                Register Participant
-
-            </button>
-
-        </form>
-
-        <hr>
-
-        <!-- ================= TASK 7 ================= -->
-
-        <h2>Form State</h2>
-
-        <p>Valid : {{registrationForm.$valid}}</p>
-
-        <p>Invalid : {{registrationForm.$invalid}}</p>
-
-        <p>Dirty : {{registrationForm.$dirty}}</p>
-
-        <p>Pristine : {{registrationForm.$pristine}}</p>
-
-        <p>Name Touched :
-            {{registrationForm.participantName.$touched}}
-        </p>
-
-        <p>Name Valid :
-            {{registrationForm.participantName.$valid}}
-        </p>
-
-        <p>Name Invalid :
-            {{registrationForm.participantName.$invalid}}
-        </p>
-
-        <hr>
-
-        <!-- ================= TASK 10 ================= -->
-
-        <h2>Registered Participants</h2>
-
-        <table border="1" cellpadding="10">
-
-            <thead>
-
+<body ng-controller="TechfestCtrl">
+    <div class="container" ng-init="eventCode='TECHFEST-2026'">
+        <header class="simple-header">
+            <h1>{{ eventName | uppercase }}</h1>
+            <p>Organized by {{ organizer }}</p>
+            <p><strong>Event Date:</strong> {{ eventDate | date:'mediumDate' }}</p>
+        </header>
+
+        <section class="simple-box">
+            <h2>Event Details</h2>
+            <label>Event Name</label>
+            <input type="text" ng-model="eventName" placeholder="Event name">
+
+            <label>Organizer Name</label>
+            <input type="text" ng-model="organizer" placeholder="Organizer name">
+
+            <p><strong>Total Participants:</strong> {{ participantCount | number }}</p>
+            <p><strong>Event Code:</strong> {{ eventCode | uppercase }}</p>
+        </section>
+
+        <section class="simple-box">
+            <h2>Participant List</h2>
+            <ul>
+                <li ng-repeat="person in participants track by $index">
+                    {{ person.name }} - {{ person.email | lowercase }}
+                </li>
+            </ul>
+        </section>
+
+        <section class="simple-box">
+            <h2>Register Here</h2>
+            <form name="registrationForm" novalidate ng-submit="submitRegistration()">
+                <label>Participant Name</label>
+                <input type="text" name="participantName" ng-model="newParticipant.name" required ng-minlength="3"
+                    ng-maxlength="30">
+                <div class="error"
+                    ng-show="registrationForm.participantName.$touched && registrationForm.participantName.$invalid">
+                    Name is required.
+                </div>
+
+                <label>Email Address</label>
+                <input type="email" name="participantEmail" ng-model="newParticipant.email" required>
+                <div class="error"
+                    ng-show="registrationForm.participantEmail.$touched && registrationForm.participantEmail.$invalid">
+                    Enter a valid email.
+                </div>
+
+                <button type="submit" ng-disabled="registrationForm.$invalid">Register</button>
+            </form>
+        </section>
+
+        <section class="simple-box">
+            <h2>Registered Participants</h2>
+            <table>
                 <tr>
-
                     <th>#</th>
-
                     <th>Name</th>
-
                     <th>Email</th>
-
-                    <th>Phone</th>
-
                 </tr>
-
-            </thead>
-
-            <tbody>
-
-                <tr ng-repeat="participant in participants">
-
-                    <td>{{$index+1}}</td>
-
-                    <td>{{participant.name}}</td>
-
-                    <td>{{participant.email | lowercase}}</td>
-
-                    <td>{{participant.phone}}</td>
-
+                <tr ng-repeat="person in participants track by $index">
+                    <td>{{$index + 1}}</td>
+                    <td>{{person.name}}</td>
+                    <td>{{person.email | lowercase}}</td>
                 </tr>
-
-            </tbody>
-
-        </table>
-
+            </table>
+        </section>
     </div>
 
+    <script src="js/app.js"></script>
 </body>
 
 </html>
